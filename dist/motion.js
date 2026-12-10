@@ -12,17 +12,22 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "Intersect
 }
 
 const skillsBar = document.querySelector(".stack");
-const skillsTrack = skillsBar.querySelector(".stack-track");
-const skillsList = skillsTrack.querySelector(".stack-list");
 const skillsToggle = skillsBar.querySelector(".stack-toggle");
-const skillsCopy = skillsList.cloneNode(true);
-skillsCopy.classList.add("stack-copy");
-skillsCopy.setAttribute("aria-hidden", "true");
-skillsTrack.append(skillsCopy);
+const skillsTracks = skillsBar.querySelectorAll(".stack-track");
+
+for (const track of skillsTracks) {
+  const copy = track.firstElementChild.cloneNode(true);
+  copy.classList.add("stack-copy");
+  copy.setAttribute("aria-hidden", "true");
+  track.append(copy);
+}
 
 function setSkillsSpeed() {
-  const pixelsPerSecond = 54;
-  skillsTrack.style.setProperty("--scroll-duration", `${skillsList.getBoundingClientRect().width / pixelsPerSecond}s`);
+  const pixelsPerSecond = 52;
+  for (const track of skillsTracks) {
+    const width = track.firstElementChild.offsetWidth;
+    track.style.setProperty("--scroll-duration", `${width / pixelsPerSecond}s`);
+  }
 }
 
 skillsBar.classList.add("stack-moving");

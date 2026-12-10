@@ -47,3 +47,13 @@ if ("IntersectionObserver" in window) {
   }, {threshold:0.12});
   document.querySelectorAll(".projects article").forEach(card => observer.observe(card));
 }
+
+// The site is static. Compose a draft locally and let the visitor send it.
+document.querySelector("#contact-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  const name = fields.get("name").trim();
+  const subject = encodeURIComponent("Portfolio enquiry from " + name);
+  const body = encodeURIComponent(fields.get("message").trim() + "\n\n" + name + "\n" + fields.get("email"));
+  location.href = "mailto:ujjwalruhal08@gmail.com?subject=" + subject + "&body=" + body;
+});

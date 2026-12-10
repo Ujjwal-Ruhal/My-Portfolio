@@ -13,3 +13,37 @@ toggle.addEventListener("click", () => {
   applyTheme(theme);
   try { localStorage.setItem("portfolio-theme", theme); } catch { /* Private browsing can disable storage. */ }
 });
+
+// Cycle through resume-backed roles beside the portrait.
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+const roleLabel = document.querySelector("#portrait-role");
+const roles = ["Python Developer", "Backend Developer", "Django Developer"];
+let roleIndex = 0;
+let roleTimer;
+function scheduleRoles() {
+  clearInterval(roleTimer);
+  if (motionPreference.matches || document.hidden) return;
+  roleTimer = setInterval(() => {
+    roleIndex = (roleIndex + 1) % roles.length;
+    roleLabel.textContent = roles[roleIndex];
+    roleLabel.animate([{opacity:0, transform:"translateY(5px)"}, {opacity:1, transform:"translateY(0)"}], {duration:300});
+  }, 2800);
+}
+scheduleRoles();
+motionPreference.addEventListener("change", scheduleRoles);
+document.addEventListener("visibilitychange", scheduleRoles);
+
+// Reveal each project on its first entry. Content remains readable without JS.
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    const entering = entries.filter(entry => entry.isIntersecting);
+    entering.forEach((entry, index) => {
+      if (!motionPreference.matches) {
+        entry.target.style.animationDelay = (index * 140) + "ms";
+        entry.target.classList.add("project-enter");
+      }
+      observer.unobserve(entry.target);
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll(".projects article").forEach(card => observer.observe(card));
+}

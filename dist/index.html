@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ujjwal Ruhal, Python backend developer. Explore projects built with Django, Flask, REST APIs, and PostgreSQL.">
-  <meta name="theme-color" content="#f7f7ee">
+  <meta name="theme-color" content="#101016">
   <title>Ujjwal Ruhal | Python Backend Developer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="motion.js" defer></script>
 </head>
@@ -24,10 +25,12 @@
         <p>I build database-driven web apps and REST APIs with Django, Flask, and PostgreSQL.</p>
         <div class="actions"><a class="button primary" href="#work">Explore my work</a><a class="button secondary" href="https://github.com/Ujjwal-Ruhal">GitHub</a></div>
       </div>
-      <figure class="portrait">
-        <div class="photo"><img src="portrait.webp" width="950" height="1152" alt="Ujjwal Ruhal wearing a cream sweater in front of a music and fashion collage" fetchpriority="high"></div>
-        <figcaption><span>BASED IN</span><strong>Shamli, India</strong></figcaption>
-      </figure>
+      <div class="portrait-stage">
+        <figure class="portrait">
+          <div class="photo"><img src="portrait.webp" width="950" height="1152" alt="Ujjwal Ruhal wearing a cream sweater in front of a music and fashion collage" fetchpriority="high"></div>
+          <figcaption><span>BASED IN</span><strong>Shamli, India</strong></figcaption>
+        </figure>
+      </div>
     </section>
     <div class="stack" aria-label="Core technologies"><div class="wrap stack-inner"><span>Python</span><span>Django</span><span>REST APIs</span><span>PostgreSQL</span><span>Docker</span></div></div>
 
@@ -35,15 +38,15 @@
       <div class="section-head" data-reveal><p class="eyebrow">PROJECTS</p><h2 id="work-title">Selected work<span>.</span></h2></div>
       <div class="project-grid">
         <article class="project" data-reveal>
-          <div class="project-art sewa" aria-hidden="true"><div class="art-window"><span>SEWA SETU</span><i></i><i></i><i></i><b></b></div></div>
+          <div class="project-art sewa" aria-hidden="true"><div class="art-window"><div class="art-bar"><span>Sewa Setu</span></div><div class="art-body"><strong>Pension application</strong><div class="art-form"><i></i><i></i><i></i></div><b></b></div></div></div>
           <div class="project-copy"><p class="eyebrow">PUBLIC SERVICES</p><h3>Sewa Setu</h3><p>An old-age pension portal with server-side form validation, CSRF protection, and unit tests for form handling and PDF-download security. Containerized with Docker Compose and deployed on Railway.</p><ul class="tags"><li>Flask</li><li>PostgreSQL</li><li>Docker Compose</li></ul></div>
         </article>
         <article class="project" data-reveal>
-          <div class="project-art productivity" aria-hidden="true"><div class="art-window"><span>PRODUCTIVITY HUB</span><div class="art-grid"><i></i><i></i><i></i><i></i></div></div></div>
+          <div class="project-art productivity" aria-hidden="true"><div class="art-window"><div class="art-bar"><span>Productivity Hub</span></div><div class="art-body"><strong>Workspace</strong><div class="art-grid"><i></i><i></i><i></i><i></i></div></div></div></div>
           <div class="project-copy"><p class="eyebrow">WORKFLOW &amp; AUTOMATION</p><h3>Productivity Hub</h3><p>A full-stack Django app with role-based access, JWT-secured REST endpoints, and a PostgreSQL schema. It integrates an LLM API for generated responses and Selenium for data extraction.</p><ul class="tags"><li>Django</li><li>Django REST Framework</li><li>JWT</li></ul></div>
         </article>
         <article class="project" data-reveal>
-          <div class="project-art booking" aria-hidden="true"><div class="art-window"><span>NOW SHOWING</span><div class="seats"></div><b></b></div></div>
+          <div class="project-art booking" aria-hidden="true"><div class="art-window"><div class="art-bar"><span>Movie Ticket Booking</span></div><div class="art-body"><strong>Choose your seats</strong><div class="screen"></div><div class="seats"></div></div></div></div>
           <div class="project-copy"><p class="eyebrow">IN PROGRESS</p><h3>Movie Ticket Booking</h3><p>A booking platform for local home theatres. I’m building a React interface for browsing shows and booking tickets, with Django REST APIs and role-based access for customers and theatre owners.</p><ul class="tags"><li>React</li><li>Django REST Framework</li><li>PostgreSQL</li></ul></div>
         </article>
       </div>

@@ -223,3 +223,30 @@ figcaption strong { font-size: .89rem; }
   .button:hover, .portrait:hover img, .project:hover { transform: none; }
   .project:hover .art-window { transform: translateY(6px); }
 }
+/* Portrait-led editorial layout */
+.site-header nav { padding: .28rem .32rem .28rem 1.1rem; border: 1px solid var(--line); border-radius: 2rem; background: #19171f; }
+.nav-contact { background: var(--accent); color: var(--ink); }
+nav .nav-contact:hover { color: var(--ink); background: #f6edff; }
+.portrait-stage { padding: 0; background: transparent; border: 0; }
+.portrait-stage::before, .portrait-stage::after { display: none; }
+.portrait { width: 100%; max-width: 490px; overflow: hidden; padding: 0; border: 1px solid #746680; border-radius: 46% 46% .8rem .8rem; transform: none; animation: none; background: #211c27; color: var(--paper); }
+.photo img { aspect-ratio: 1 / 1.02; object-position: 50% 42%; }
+.portrait figcaption { padding: .7rem 1.2rem; }
+figcaption span { color: var(--muted); }
+.section-head h2, .contact h2 { font-family: Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.065em; }
+.project-grid { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+.project { display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); gap: clamp(1rem,5vw,5rem); align-items: center; padding: 2rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+.project:hover { transform: none; }
+.project-art { width: 100%; aspect-ratio: 1.85; border-radius: .45rem; align-items: center; padding: 1rem; }
+.art-window { border-bottom: 1px solid #ffffff52; border-radius: .55rem; transform: rotate(-3deg); }
+.project-copy { padding: 0; }
+.project h3 { font-size: clamp(1.8rem,3.6vw,3.5rem); }
+.project-copy > p:not(.eyebrow) { max-width: 52ch; }
+.skills { background: transparent; border: none; border-left: 1px solid var(--line); border-radius: 0; padding: 0 0 0 clamp(1rem,3vw,3rem); }
+.contact-inner { align-items: center; }
+.contact h2 { font-size: clamp(4rem,9vw,8rem); }
+@media (max-width:640px) {
+  .project { grid-template-columns: 1fr; gap: 1.2rem; }
+  .portrait { max-width: 350px; }
+  .skills { padding: 1.3rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
